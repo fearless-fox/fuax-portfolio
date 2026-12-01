@@ -20,8 +20,8 @@ const CATEGORIES = [
   { id: 'mixed-media', label: 'MIXED MEDIA', images: ['mixed-media-pick1.jpg', 'mixed-media-pick2.jpg', 'mixed-media-pick3.jpg', 'mixed-media-01.jpg', 'mixed-media-02.jpg', 'mixed-media-03.jpg', 'mixed-media-04.jpg', 'mixed-media-05.jpg', 'mixed-media-06.jpg', 'mixed-media-07.jpg', 'mixed-media-08.jpg', 'mixed-media-09.jpg', 'mixed-media-10.jpg', 'mixed-media-11.jpg', 'mixed-media-12.jpg', 'mixed-media-13.jpg', 'mixed-media-14.jpg', 'mixed-media-15.jpg', 'mixed-media-16.jpg', 'mixed-media-17.jpg', 'mixed-media-18.jpg', 'mixed-media-19.jpg', 'mixed-media-20.jpg'] },
   { id: 'digital',     label: 'DIGITAL',     images: ['digital-01.jpg', 'digital-02.jpg', 'digital-03.jpg', 'digital-04.jpg', 'digital-05.jpg', 'digital-06.jpg', 'digital-07.jpg', 'digital-08.jpg', 'digital-09.png', 'digital-10.jpg', 'digital-11.jpg', 'digital-12.jpg', 'digital-13.jpg', 'digital-14.jpg', 'digital-15.jpg', 'digital-16.jpg', 'digital-17.jpg', 'digital-18.jpg', 'digital-19.jpg'] },
   { id: 'photography', label: 'PHOTOGRAPHY', images: ['photography-01.jpg', 'photography-02.jpg', 'photography-03.jpg', 'photography-04.jpg', 'photography-05.jpg', 'photography-06.jpg', 'photography-07.jpg', 'photography-08.jpg', 'photography-09.jpg', 'photography-10.jpg', 'photography-11.jpg', 'photography-12.jpg', 'photography-13.jpg', 'photography-14.jpg', 'photography-15.jpg', 'photography-16.jpg', 'photography-17.jpg', 'photography-18.jpg', 'photography-19.jpg', 'photography-20.jpg', 'photography-21.jpg', 'photography-22.jpg', 'photography-23.jpg', 'photography-24.jpg', 'photography-25.jpg', 'photography-26.jpg', 'photography-27.jpg', 'photography-28.jpg', 'photography-29.jpg', 'photography-30.jpg', 'photography-31.jpg', 'photography-32.jpg', 'photography-33.jpg', 'photography-34.jpg', 'photography-35.jpg', 'photography-36.jpg', 'photography-37.jpg', 'photography-38.jpg'] },
-  { id: 'metal-prints', label: 'METAL PRINTS', url: 'https://fuax-foundry.netlify.app/', images: [] },
-  { id: 'fourthwall',  label: 'FOURTHWALL',  url: 'https://fuax-gear-shop.fourthwall.com', images: [] },
+  { id: 'metal-prints', label: 'METAL PRINTS', url: 'https://fuax-foundry.netlify.app/', shopLabel: 'SHOP THE PRINTS →', images: ['metal-print-01.jpg', 'metal-print-02.jpg', 'metal-print-03.jpg', 'metal-print-04.jpg', 'metal-print-05.jpg', 'metal-print-06.jpg', 'metal-print-07.jpg', 'metal-print-08.jpg', 'metal-print-09.jpg', 'metal-print-10.jpg', 'metal-print-11.jpg', 'metal-print-12.jpg', 'metal-print-13.jpg', 'metal-print-14.jpg'] },
+  { id: 'fourthwall',  label: 'FOURTHWALL',  url: 'https://fuax-gear-shop.fourthwall.com', shopLabel: 'SHOP THE TEES →', images: ['fourthwall-la-wave-back.jpg', 'fourthwall-big-bro-back.jpg', 'fourthwall-fearless-wave-back.jpg', 'fourthwall-eat-meat-back.jpg', 'fourthwall-sektor-9-back.jpg', 'fourthwall-san-diego-back.jpg', 'fourthwall-prototype-path-back.jpg'] },
   { id: 'typography',  label: 'TYPOGRAPHY',  images: ['typography-pick1.jpg', 'typography-01.jpg', 'typography-02.jpg', 'typography-03.jpg', 'typography-04.jpg', 'typography-05.jpg', 'typography-06.jpg', 'typography-07.jpg'] },
   { id: 'street',      label: 'STREET',      images: ['street-pick1.jpg', 'street-pick2.jpg', 'street-01.jpg', 'street-02.jpg', 'street-03.jpg', 'street-04.jpg', 'street-05.jpg', 'street-06.jpg', 'street-07.jpg', 'street-08.jpg'] },
   { id: 'sketchbook',  label: 'SKETCHBOOK',  images: ['sketchbook-01.jpg', 'sketchbook-02.jpg', 'sketchbook-03.jpg', 'sketchbook-04.jpg', 'sketchbook-05.jpg', 'sketchbook-06.jpg', 'sketchbook-07.jpg', 'sketchbook-08.jpg', 'sketchbook-09.jpg', 'sketchbook-10.jpg', 'sketchbook-11.jpg', 'sketchbook-12.jpg', 'sketchbook-13.jpg', 'sketchbook-14.jpg', 'sketchbook-15.jpg', 'sketchbook-16.jpg', 'sketchbook-17.jpg', 'sketchbook-18.jpg', 'sketchbook-19.jpg', 'sketchbook-20.jpg', 'sketchbook-21.jpg', 'sketchbook-22.jpg', 'sketchbook-23.jpg', 'sketchbook-24.jpg', 'sketchbook-25.jpg', 'sketchbook-26.jpg'],},
@@ -270,7 +270,7 @@ export function initCubeGallery(canvasId = 'cube-canvas') {
   function openGallery(categoryId) {
     const cat = CATEGORIES.find((c) => c.id === categoryId);
     if (!cat || !overlay) return;
-    if (cat.url) {
+    if (cat.url && cat.images.length === 0) {
       const a = document.createElement('a');
       a.href = cat.url;
       a.target = '_blank';
@@ -282,6 +282,20 @@ export function initCubeGallery(canvasId = 'cube-canvas') {
     }
     gKicker.textContent = `GALLERY // ${cat.label}`;
     gTitle.textContent = cat.label;
+    const oldLink = document.getElementById('gallery-shop-link');
+    if (oldLink) oldLink.remove();
+    if (cat.url) {
+      const link = document.createElement('a');
+      link.id = 'gallery-shop-link';
+      link.href = cat.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = cat.shopLabel || ('SHOP ' + cat.label + ' →');
+      link.className = 'ff-button';
+      link.style.display = 'inline-block';
+      link.style.margin = '12px 0 4px';
+      gTitle.after(link);
+    }
     gImages.innerHTML = '';
     if (cat.images.length === 0) {
       const p = document.createElement('p');
