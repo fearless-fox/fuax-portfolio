@@ -1,6 +1,6 @@
 # FUAX Portfolio
 
-3D cube-gallery portfolio — art & code by the fearless fox.
+3D cube-gallery portfolio — art & code by the feral fox.
 
 ## Adding artwork
 
